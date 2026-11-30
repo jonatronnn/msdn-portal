@@ -37,6 +37,7 @@ export const modules: Module[] = [
       { href: "/admin/users", label: "Users", icon: "key", roles: owner },
       { href: "/admin/settings", label: "Training & checklist", icon: "sliders", roles: owner },
       { href: "/admin/pay-rates", label: "Pay rates", icon: "pound", roles: owner },
+      { href: "/admin/payroll-import", label: "Import bank details", icon: "key", roles: owner },
     ],
   },
 ];

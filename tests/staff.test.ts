@@ -6,6 +6,7 @@ import {
   formatSortCode,
   missingEmploymentDetails,
   nextPayrollId,
+  parsePayrollBankDetails,
   normaliseAccountNumber,
   normaliseNiNumber,
   normaliseSortCode,
@@ -203,5 +204,20 @@ describe("hourlyPay", () => {
   });
   it("needs a date of birth for age-based rates", () => {
     expect(hourlyPay(person({ date_of_birth: null }), rates, today)).toEqual({ missing: "date of birth" });
+  });
+});
+
+describe("parsePayrollBankDetails", () => {
+  it("reads the QuickBooks payroll export format", () => {
+    expect(parsePayrollBankDetails("Jane Smith 123456 - 12345678 / PR015 (Electronic)")).toEqual({
+      accountName: "Jane Smith",
+      sortCode: "123456",
+      accountNumber: "12345678",
+    });
+    expect(parsePayrollBankDetails("A B Jones 12-34-56 - 1234567 / PR001 (Electronic)")?.accountNumber).toBe("01234567");
+  });
+  it("ignores people paid another way", () => {
+    expect(parsePayrollBankDetails("Cash/cheque")).toBeNull();
+    expect(parsePayrollBankDetails("")).toBeNull();
   });
 });
