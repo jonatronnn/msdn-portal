@@ -31,10 +31,6 @@ storage and are only handed out as one-minute links.
 
 ## What's in the Staff module
 
-- **Import bank details** (owner only, under Admin) – upload the QuickBooks
-  "Employee details" export (.xlsx) and each person's bank details are stored
-  encrypted, matched by employee ID. People who already have bank details, or
-  are paid by cash or cheque, are skipped.
 - **Pay rates** (owner only, under Admin) – hourly rates by age band (under 18
   or apprentice, 18 to 20, 21 and over) and qualification level, flat rates for
   Room Leaders, Senior Practitioners and Chefs, and DSL and SENCo extras. Each hourly
