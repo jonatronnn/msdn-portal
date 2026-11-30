@@ -108,7 +108,7 @@ select pg_temp.expect((select count(*) from employee_id_numbers), 1::bigint, 'ma
 insert into employee_id_numbers (employee_id, encrypted) values ('10000000-0000-0000-0000-000000000002', 'x');
 select pg_temp.expect((select count(*) from employee_medical), 1::bigint, 'manager sees medical details');
 insert into employee_medical (employee_id, blood_type) values ('10000000-0000-0000-0000-000000000002', 'O+');
-select pg_temp.expect((select count(*) from pay_rates), 10::bigint, 'manager reads pay rates');
+select pg_temp.expect((select count(*) from pay_rates), 11::bigint, 'manager reads pay rates');
 update pay_rates set rate = 99 where key = 'senior';
 select pg_temp.expect((select rate from pay_rates where key = 'senior'), 13.50::numeric, 'manager cannot change pay rates');
 select pg_temp.expect((select count(*) from contracts), 1::bigint, 'manager sees contracts');

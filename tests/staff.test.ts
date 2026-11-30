@@ -6,6 +6,7 @@ import {
   formatSortCode,
   missingEmploymentDetails,
   nextPayrollId,
+  parsePayrollBankDetails,
   normaliseAccountNumber,
   normaliseNiNumber,
   normaliseSortCode,
@@ -154,6 +155,7 @@ describe("hourlyPay", () => {
     age_21_level_3: 12.97,
     room_leader: 13.12,
     senior: 13.34,
+    chef: 13.5,
     dsl_extra: 0.5,
     senco_extra: 0.25,
   };
@@ -188,6 +190,7 @@ describe("hourlyPay", () => {
     expect(rate({ job_title: "Room Leader", date_of_birth: null })).toBe(13.12);
     expect(rate({ job_title: "Senior Practitioner", is_dsl: true, is_senco: true })).toBe(14.09);
     expect(rate({ job_title: "Apprentice", date_of_birth: "1990-01-01" })).toBe(8);
+    expect(rate({ job_title: "Chef", date_of_birth: null })).toBe(13.5);
   });
   it("moves apprentices to the age rate at 19 after their first year", () => {
     const apprentice = { job_title: "Apprentice", date_of_birth: "2007-03-01", apprenticeship_start_date: "2026-01-10" };
@@ -203,5 +206,20 @@ describe("hourlyPay", () => {
   });
   it("needs a date of birth for age-based rates", () => {
     expect(hourlyPay(person({ date_of_birth: null }), rates, today)).toEqual({ missing: "date of birth" });
+  });
+});
+
+describe("parsePayrollBankDetails", () => {
+  it("reads the QuickBooks payroll export format", () => {
+    expect(parsePayrollBankDetails("Jane Smith 123456 - 12345678 / PR015 (Electronic)")).toEqual({
+      accountName: "Jane Smith",
+      sortCode: "123456",
+      accountNumber: "12345678",
+    });
+    expect(parsePayrollBankDetails("A B Jones 12-34-56 - 1234567 / PR001 (Electronic)")?.accountNumber).toBe("01234567");
+  });
+  it("ignores people paid another way", () => {
+    expect(parsePayrollBankDetails("Cash/cheque")).toBeNull();
+    expect(parsePayrollBankDetails("")).toBeNull();
   });
 });

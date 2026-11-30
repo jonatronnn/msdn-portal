@@ -200,3 +200,13 @@ export function normaliseAccountNumber(input: string) {
 export function formatSortCode(sortCode: string) {
   return sortCode.replace(/^(\d\d)(\d\d)(\d\d)$/, "$1-$2-$3");
 }
+
+// Reads the "Bank details" cell of a QuickBooks payroll export, such as
+// "Jane Smith 123456 - 12345678 / PR015 (Electronic)".
+export function parsePayrollBankDetails(cell: string): BankDetails | null {
+  const m = /^\s*(.+?)\s+(\d{2}-?\d{2}-?\d{2})\s*-\s*(\d{7,8})\b/.exec(cell);
+  if (!m) return null;
+  const sortCode = normaliseSortCode(m[2]);
+  const accountNumber = normaliseAccountNumber(m[3]);
+  return sortCode && accountNumber ? { accountName: m[1], sortCode, accountNumber } : null;
+}

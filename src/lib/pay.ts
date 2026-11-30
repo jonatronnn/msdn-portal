@@ -1,5 +1,5 @@
 // Pay rates. Hourly staff are paid from the pay_rates table by age and
-// qualification level; Room Leaders and Senior Practitioners have flat rates;
+// qualification level; Room Leaders, Senior Practitioners and Chefs have flat rates;
 // DSL and SENCo add an extra per hour. Managers are salaried (entered on their
 // record) and Directors have no pay.
 
@@ -25,6 +25,7 @@ export const PAY_RATE_KEYS = [
   { key: "age_21_level_3", label: "21 and over, Level 3" },
   { key: "room_leader", label: "Room Leader" },
   { key: "senior", label: "Senior Practitioner" },
+  { key: "chef", label: "Chef" },
   { key: "dsl_extra", label: "DSL extra per hour" },
   { key: "senco_extra", label: "SENCo extra per hour" },
 ] as const;
@@ -43,6 +44,7 @@ export const MINIMUM_FOR_KEY: Partial<Record<PayRateKey, number>> = {
   age_21_level_3: MINIMUM_WAGE.age21,
   room_leader: MINIMUM_WAGE.age21,
   senior: MINIMUM_WAGE.age21,
+  chef: MINIMUM_WAGE.age21,
 };
 
 // Whole years between a YYYY-MM-DD date of birth and today.
@@ -84,6 +86,7 @@ export function hourlyPay(e: PayDetails, rates: PayRates, today: string): Hourly
   let key: PayRateKey;
   if (title === "Room Leader") key = "room_leader";
   else if (title === "Senior Practitioner") key = "senior";
+  else if (title === "Chef") key = "chef";
   else if (title === "Apprentice" && !((apprenticeRateEnds(e) ?? "9999") <= today)) key = "under_18";
   else {
     if (!e.date_of_birth) return { missing: "date of birth" };
