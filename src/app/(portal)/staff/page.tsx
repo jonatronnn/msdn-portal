@@ -9,8 +9,9 @@ export default async function StaffPage({ searchParams }: PageProps<"/staff">) {
   await requireSession();
   const params = await searchParams;
   const archive = params.view === "archive";
-  const sort = STAFF_SORT_KEYS.find((k) => k === params.sort) ?? "name";
-  const dir = params.dir === "desc" ? "desc" : "asc";
+  // Newest employee ID first unless a heading has been clicked.
+  const sort = STAFF_SORT_KEYS.find((k) => k === params.sort) ?? "payroll_id";
+  const dir = params.dir === "asc" ? "asc" : "desc";
   const today = todayInLondon();
 
   const supabase = await createClient();
