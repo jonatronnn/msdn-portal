@@ -37,7 +37,7 @@ storage and are only handed out as one-minute links.
   are paid by cash or cheque, are skipped.
 - **Pay rates** (owner only, under Admin) – hourly rates by age band (under 18
   or apprentice, 18 to 20, 21 and over) and qualification level, flat rates for
-  Room Leaders and Senior Practitioners, and DSL and SENCo extras. Each hourly
+  Room Leaders, Senior Practitioners and Chefs, and DSL and SENCo extras. Each hourly
   person's rate is worked out from these and their date of birth, so it moves
   on the birthday that takes them into a new band. Apprentices move to the rate
   for their age once they are 19 and past their first year; the dashboard

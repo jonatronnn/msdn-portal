@@ -155,6 +155,7 @@ describe("hourlyPay", () => {
     age_21_level_3: 12.97,
     room_leader: 13.12,
     senior: 13.34,
+    chef: 13.5,
     dsl_extra: 0.5,
     senco_extra: 0.25,
   };
@@ -189,6 +190,7 @@ describe("hourlyPay", () => {
     expect(rate({ job_title: "Room Leader", date_of_birth: null })).toBe(13.12);
     expect(rate({ job_title: "Senior Practitioner", is_dsl: true, is_senco: true })).toBe(14.09);
     expect(rate({ job_title: "Apprentice", date_of_birth: "1990-01-01" })).toBe(8);
+    expect(rate({ job_title: "Chef", date_of_birth: null })).toBe(13.5);
   });
   it("moves apprentices to the age rate at 19 after their first year", () => {
     const apprentice = { job_title: "Apprentice", date_of_birth: "2007-03-01", apprenticeship_start_date: "2026-01-10" };
